@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabjo Final Comunicaciones - Proyecto SENA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    
+    <style>
+                /* =============================================
+           PALETA DE COLORES MINIMALISTA
+           ============================================= */
+        :root {
+            --primary-color: #3d405b; /* Azul-gris oscuro */
+            --secondary-color: #e07a5f; /* Coral terracota */
+            --accent-color: #81b29a; /* Verde salvia */
+            --light-bg: #f4f1de; /* Beige arena */
+            --dark-text: #333333; /* Color de texto principal */
+            --sidebar-bg: #ffffff; /* Fondo blanco para la sidebar */
+            --card-bg: #ffffff; /* Blanco puro para las tarjetas */
+        }
+
+        /* =============================================
+           ESTILOS BASE Y RESETEO
+           ============================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+        }
+
+        /* =============================================
+           SIDEBAR (BARRA LATERAL)
+           ============================================= */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-header p {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        .sidebar-nav {
+            flex-grow: 1;
+            padding: 1.5rem 0;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav a {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background-color: rgba(129, 178, 154, 0.1);
+            border-left-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* =============================================
+           CONTENIDO PRINCIPAL
+           ============================================= */
+        .main-content {
+            margin-left: 280px; /* Ancho de la sidebar */
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        /* =============================================
+           NUEVO DISEÑO PARA LA PÁGINA DE INICIO
+           ============================================= */
+        .hero-cards-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            padding: 3rem 0;
+        }
+
+        .hero-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            width: 280px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            border-color: var(--secondary-color);
+        }
+
+        .hero-card .icon {
+            font-size: 4rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-card p {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        /* =============================================
+           ESTILOS PARA EL RESTO DE SECCIONES (Reutilizados y ajustados)
+           ============================================= */
+        .content-section {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 3rem;
+            margin: 2rem auto;
+            max-width: 900px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+            animation: fadeIn 0.8s ease;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        .author-selector {
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(224, 122, 95, 0.2);
+        }
+
+        .author-btn {
+            background: var(--card-bg);
+            color: var(--primary-color);
+            border: 2px solid transparent;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            margin: 0.5rem;
+        }
+
+        .author-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-color: var(--secondary-color);
+        }
+
+        .author-btn.active {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .content-box {
+            background: var(--light-bg);
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--accent-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .content-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .content-box h4 {
+            color: var(--secondary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .content-box p,
+        .content-box li {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--dark-text);
+        }
+
+        .content-box ul {
+            padding-left: 2rem;
+        }
+
+        .content-box li {
+            margin-bottom: 1rem;
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+            color: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(129, 178, 154, 0.3);
+            margin-bottom: 2rem;
+        }
+
+        .profile-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .profile-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .document-item {
+            background: var(--card-bg);
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .document-item:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 5px 20px rgba(129, 178, 154, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .document-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .document-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .document-desc {
+            color: #777;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            background: var(--primary-color);
+            color: #f4f1de;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            margin-left: 280px; /* Alineado con el contenido principal */
+        }
+
+        /* =============================================
+           ANIMACIONES Y RESPONSIVIDAD
+           ============================================= */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Ajustes para móviles: Ocultar sidebar y mostrar menú hamburguesa */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content, footer {
+                margin-left: 0;
+            }
+
+            .mobile-nav-toggle {
+                display: block;
+                position: fixed;
+                top: 1rem;
+                left: 1rem;
+                z-index: 1001;
+                background: var(--primary-color);
+                color: white;
+                border: none;
+                padding: 0.5rem 0.8rem;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+        }
+
+        .mobile-nav-toggle {
+            display: none; /* Oculto por defecto en escritorio */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botón para menú móvil (oculto por defecto) -->
+    <button class="mobile-nav-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1><i class="fas fa-comments"></i> Comunicaciones web trabajo final</h1>
+            <p>Samuel, Jerónimo & Emanuel</p>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="#" onclick="showPage('inicio')" class="nav-link active">Inicio</a></li>
+                <li><a href="#" onclick="showPage('introduccion')" class="nav-link">Introducción</a></li>
+                <li><a href="#" onclick="showPage('tematica')" class="nav-link">Temática</a></li>
+                <li><a href="#" onclick="showPage('reflexion-tipos')" class="nav-link">Reflexión Tipos</a></li>
+                <li><a href="#" onclick="showPage('evidencias')" class="nav-link">Evidencias</a></li>
+                <li><a href="#" onclick="showPage('descripcion')" class="nav-link">Integrantes</a></li>
+                <li><a href="#" onclick="showPage('reflexion-final')" class="nav-link">Reflexión Final</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="pageContent">
+        <!-- El contenido se inyectará aquí con JavaScript -->
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Proyecto Competencia Comunicaciones SENA | Samuel, Jerónimo & Emanuel</p>
+        </div>
+    </footer>
+
+    <!-- Scripts Externos (CDN) -->5
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- =============================================
+       CÓDIGO JAVASCRIPT (ACTUALIZADO)
+       ============================================= -->
+    <script>
+         const authors = {
+            samuel: 'Samuel',
+            jeronimo: 'Jerónimo',
+            emanuel: 'Emanuel'
+        };
+
+        const content = {
+            introduccion: {
+                samuel: `<div class="content-box"><h3>¿Qué es la comunicación y su importancia?</h3><p>Para mí, la comunicación es el puente que conecta nuestras mentes y corazones. No es solo hablar o escribir, sino un proceso completo donde transmitimos ideas, sentimientos y conocimientos. Es fundamental porque sin ella, la colaboración sería imposible, los malentendidos serían el pan de cada día y el progreso, tanto personal como profesional, se detendría. Una buena comunicación es la base de todo equipo exitoso y de cualquier relación sana.</p></div>`,
+                jeronimo: `<div class="content-box"><h3>¿Qué es la comunicación y su importancia?</h3><p>Entiendo la comunicación como el arte de expresar y, a la vez, de saber escuchar. Va más allá de las palabras; incluye nuestros gestos, el tono de voz y hasta el silencio. Su importancia es crucial, especialmente en nuestro campo como tecnólogos. Un código mal comunicado puede llevar a errores catastróficos, una idea no expresada puede ser una oportunidad perdida y un conflicto mal gestionado puede destruir un equipo. Comunicar bien es construir, no solo software, sino también relaciones y futuro.</p></div>`,
+                emanuel: `<div class="content-box"><h3>¿Qué es la comunicación y su importancia?</h3><p>La comunicación es el intercambio de información que permite a las personas interactuar y comprenderse entre sí. Abarca desde una conversación casual hasta la especificación de requisitos complejos en un proyecto de software. Su importancia es vital porque es la herramienta que nos permite organizarnos, resolver problemas de manera colaborativa y crear un entorno de trabajo positivo y eficiente. Sin una comunicación clara y efectiva, los objetivos se vuelven difusos y los errores se multiplican.</p></div>`
+            },
+            tematica: {
+                samuel: `<div class="content-box"><h3>Funciones del Lenguaje y Comunicación Asertiva</h3><p>Explorar las funciones del lenguaje nos ayuda a entender la intención detrás de cada mensaje. Como futuros tecnólogos, la comunicación asertiva es nuestra herramienta clave para aplicar estas funciones de manera efectiva y profesional.</p><h4><i class="fas fa-heart"></i> Función Emotiva o Expresiva</h4><p>Expresa los sentimientos del hablante. En el trabajo, un "Estoy frustrado con este bug" comunicado asertivamente busca ayuda, no genera conflicto.</p><h4><i class="fas fa-info-circle"></i> Función Referencial o Informativa</h4><p>Transmite información objetiva. Es la base de la documentación técnica, los reportes de errores y la especificación de requisitos.</p><h4><i class="fas fa-bullhorn"></i> Función Apelativa o Conativa</h4><p>Busca una reacción en el receptor. Un "¿Puedes revisar mi pull request, por favor?" es un claro ejemplo que busca acción.</p><h4><i class="fas fa-phone"></i> Función Fática</h4><p>Mantiene el canal de comunicación. Frases como "¿Entiendes lo que digo?" o "De acuerdo" aseguran que todos están en la misma sintonía.</p><h4><i class="fas fa-feather"></i> Función Poética o Estética</h4><p>Se enfoca en la forma del mensaje. Un código bien escrito, con nombres de variables claros y comentarios útiles, tiene una función poética.</p><h4><i class="fas fa-language"></i> Función Metalingüística</h4><p>Usa el lenguaje para hablar del lenguaje. Explicar qué es una "API REST" o qué significa "asincronía" son ejemplos de esta función.</p></div>`,
+                jeronimo: `<div class="content-box"><h3>Comunicación No Verbal: El Lenguaje Silencioso</h3><p>En el entorno profesional, especialmente en reuniones o presentaciones, lo que no decimos con palabras puede ser tan importante como lo que sí decimos. Aquí desglosamos los componentes clave de la comunicación no verbal.</p><h4><i class="fas fa-walking"></i> Kinesis (Lenguaje Corporal)</h4><p>Incluye gestos, posturas y expresiones faciales. Una postura abierta durante una reunión transmite confianza, mientras que cruzar los brazos puede interpretarse como defensiva.</p><h4><i class="fas fa-arrows-alt-h"></i> Proxemia (Uso del Espacio)</h4><p>Es el estudio del uso del espacio personal. En una oficina, la distancia entre los escritorios puede indicar jerarquía o colaboración. Respetar el espacio personal es clave para la comodidad del equipo.</p><h4><i class="fas fa-smile"></i> Microexpresiones</h4><p>Son gestos faciales fugaces que delatan emociones reales. Pueden ayudar a detectar si un cliente está realmente satisfecho con una propuesta, incluso si dice lo contrario.</p><h4><i class="fas fa-volume-up"></i> Paralenguaje</h4><p>Se refiere al tono, volumen y ritmo de la voz. Un tono de voz seguro al presentar un proyecto puede generar más confianza que una voz vacilante, sin importar lo bueno que sea el contenido.</p><h4><i class="fas fa-hand-peace"></i> Emblemas y Ademanes</h4><p>Los emblemas son gestos con un significado directo (ej. pulgar arriba). Los ademanes acompañan al discurso para ilustrar o enfatizar ideas (ej. describir la forma de una arquitectura de software con las manos).</p></div>`,
+                emanuel: `<div class="content-box"><h3>Comunicación No Verbal: Detalles que Marcan la Diferencia</h3><p>La comunicación no verbal completa el mensaje. Prestar atención a estos detalles nos permite comprender mejor a nuestros colegas y clientes, y proyectar una imagen más profesional.</p><h4><i class="fas fa-tshirt"></i> Vestimenta</h4><p>Nuestra forma de vestir comunica profesionalismo y pertenencia a un grupo. Vestir adecuadamente para una presentación con un cliente es diferente a vestir para un día de desarrollo en la oficina.</p><h4><i class="fas fa-book"></i> Protocolo</h4><p>Son las normas sociales no escritas que guían nuestras interacciones. Saber cuándo hablar en una reunión, cómo interrumpir educadamente o ceder el paso son formas de protocolo que facilitan la convivencia.</p><h4><i class="fas fa-handshake"></i> Saludo</h4><p>Es el primer contacto no verbal. Un apretón de manos firme, un contacto visual directo y una sonrisa pueden establecer una primera impresión positiva y de confianza desde el inicio.</p><h4><i class="fas fa-user-friends"></i> Tipos de Comunicación y Actitud</h4><p>La forma en que nos comunicamos define nuestras interacciones:</p><ul><li><strong>Asertiva:</strong> Ideal para el entorno laboral. Expresamos nuestras ideas y necesidades con respeto y claridad.</li><li><strong>Pasiva:</strong> Evita el conflicto pero puede llevar a la frustración y a que nuestras ideas no sean escuchadas.</li><li><strong>Agresiva:</strong> Genera un ambiente tóxico y daña las relaciones del equipo, siendo perjudicial para el proyecto.</li></ul></div>`
+            },
+            'reflexion-tipos': {
+                samuel: `<div class="content-box"><h3>Reflexión sobre el Reto: Tipos de Comunicación</h3><p>El reto de analizar los tipos de comunicación me hizo consciente de que en el desarrollo de software, cada tipo tiene su momento y lugar. La comunicación referencial es clave para la documentación, pero la apelativa es fundamental para motivar al equipo. Me di cuenta de que a menudo comunicamos de forma pasiva para evitar conflictos, y que practicar la asertividad es un reto diario que vale la pena para mejorar nuestra colaboración y eficiencia.</p></div>`,
+                jeronimo: `<div class="content-box"><h3>Reflexión sobre el Reto: Tipos de Comunicación</h3><p>Este reto fue un espejo de nuestras propias interacciones. Al analizar la comunicación no verbal, empecé a notar cosas en mis compañeros y en mí mismo que antes pasaban desapercibidas. Comprendí que un simple gesto puede cambiar el significado de una frase completa. El mayor aprendizaje fue entender que la comunicación es un todo, y que para ser un buen tecnólogo, debo dominar no solo el código, sino también el arte de comunicarme de manera integral.</p></div>`,
+                emanuel: `<div class="content-box"><h3>Reflexión sobre el Reto: Tipos de Comunicación</h3><p>Reflexionar sobre los tipos de comunicación me ayudó a entender por qué algunos proyectos avanzan sin problemas y otros se estancan. La clave casi siempre está en la comunicación. Aprendí que la claridad en la especificación de requisitos (comunicación referencial) y la capacidad de dar feedback constructivo (comunicación asertiva) son dos de las habilidades más valiosas que podemos desarrollar. Este reto me motivó a ser más intencional en cómo me comunico con mi equipo.</p></div>`
+            },
+            evidencias: {
+                samuel: `
+                    <div class="content-box">
+                        <h3>Evidencias del Trimestre - Samuel</h3>
+                        
+                        <h4>1. Paralingüismo en dos escenas de la película 'El color del paraíso'</h4>
+                        <p><strong>Escena 1: Mohammad en la escuela para ciegos</strong></p>
+                        <p><em>Contexto:</em> Mohammad termina el año escolar y espera a su padre. Cuando su padre llega, él percibe por el silencio y el tono que algo está mal. Llora al enterarse de que no quiere llevarlo a casa.</p>
+                        <p><strong>Paralingüismo identificado:</strong></p>
+                        <ul>
+                            <li>Tono de voz tembloroso que refleja tristeza y miedo.</li>
+                            <li>Llanto suave que expresa dolor emocional.</li>
+                            <li>Pausas largas al respirar que indican angustia.</li>
+                            <li>Suspiros que transmiten frustración.</li>
+                            <li>Voz baja y entrecortada que evidencia vulnerabilidad.</li>
+                            <li>Silencio prolongado del padre que comunica rechazo sin palabras.</li>
+                        </ul>
+
+                        <p><strong>Escena 2: Mohammad y su padre en el bosque</strong></p>
+                        <p><em>Contexto:</em> En el bosque, Mohammad escucha e identifica sonidos de la naturaleza con alegría, mientras su padre permanece en silencio y tenso.</p>
+                        <p><strong>Paralingüismo identificado:</strong></p>
+                        <ul>
+                            <li>Risa ligera y tono alegre que muestran entusiasmo.</li>
+                            <li>Cambios de tono que expresan reflexión y espiritualidad.</li>
+                            <li>Respiración tranquila que indica paz interior.</li>
+                            <li>Silencio incómodo del padre que revela distancia emocional.</li>
+                            <li>Suspiro profundo del padre que comunica frustración o conflicto interno.</li>
+                        </ul>
+
+                        <hr>
+
+                        <h4>2. Taller de Comunicación Asertiva</h4>
+                        <p><strong>Integrantes:</strong> Samuel Gutierrez Franco y Henry Jafet Caballero Mendoza</p>
+                        <p><strong>INSTRUCTORA:</strong> KENIA NAYIVER LÓPEZ RAMÍREZ</p>
+                        <p><strong>OBJETIVO:</strong> IDENTIFICAR LOS TIPOS DE COMUNICACIÓN EN LA COMUNICACIÓN ASERTIVA</p>
+                        <ol>
+                            <li><strong>¿Cuál es la diferencia entre comunicación agresiva y comunicación pasiva?</strong></li>
+                            <p><em>Comunicación Agresiva:</em> Tono: Elevado, intimidante o amenazante. Actitud: Dominante, impositiva. Intención: Controlar, ganar o culpar.</p>
+                            <p><em>Comunicación Pasiva:</em> Tono: Suave, bajo, poco firme. Actitud: Insegura, complaciente. Intención: Evitar el conflicto, mantener la paz sin claridad.</p>
+                            <li><strong>De un ejemplo de la vida cotidiana donde se evidencie la comunicación pasiva-agresiva.</strong></li>
+                            <p>Situación en el trabajo: Henao está molesto porque su compañero nunca lava su taza. En lugar de decirle directamente, Henao comienza a dejar notas genéricas como "Algunas personas no respetan los espacios compartidos" o hace comentarios sarcásticos. Este es un ejemplo de comunicación pasiva-agresiva porque no expresa directamente su molestia y usa indirectas.</p>
+                            <li><strong>¿Qué características tiene la comunicación asertiva?</strong></li>
+                            <ul>
+                                <li>Expresión directa y honesta.</li>
+                                <li>Respeto mutuo.</li>
+                                <li>Tono firme pero amable.</li>
+                                <li>Establece límites claros.</li>
+                                <li>Busca soluciones de manera constructiva.</li>
+                            </ul>
+                        </ol>
+
+                        <hr>
+
+                        <h4>3. Cuento: La Sapa Caramelo</h4>
+                        <p>Estaba la Sapa Caramelo sentada en la orilla del río Cauca, en el peñasco más alto de la región. A lo lejos, vio a un joven pescador desalentado, con ropas raídas y con un visible moco que no se había molestado en limpiar. El muchacho, sin suerte en la pesca, reposaba en su barca, sujetando con desánimo la estaca artesanal que usaba como herramienta.</p>
+                        <p>Al ver la situación, a Caramelo se le hizo un nudo en la garganta y decidió acercarse para ayudar. Le preguntó al joven por qué no había pescado nada; sin peces, no podría llenar su olla ni ponerle la tapa para cocinar. La sapa le mostró un lugar donde la corriente era propicia y le dijo que no perdiera la esperanza. El joven, levantando la mirada, siguió el consejo de Caramelo, llenó su bote y pudo volver a casa contento.</p>
+                    </div>
+                `,
+                jeronimo: `
+                    <div class="content-box">
+                        <h3>Evidencias del Trimestre - Jerónimo</h3>
+
+                        <h4>1. Taller Tipos de Comunicaciones</h4>
+                        <p><strong>Integrantes:</strong> Jerónimo García y Juan David Hoyos</p>
+                        <p><strong>Instructor:</strong> KENIA NAYIVER LÓPEZ RAMÍREZ</p>
+                        <ol>
+                            <li><strong>¿Cuáles son los tipos de comunicación que asumen los seres humanos?</strong></li>
+                            <p>Respuesta: Comunicación pasiva, agresiva, pasivo-agresiva y asertiva.</p>
+                            <li><strong>¿Cuál es la diferencia entre comunicación agresiva y comunicación pasiva?</strong></li>
+                            <p>Respuesta: La comunicación agresiva ocurre cuando una persona impone sus ideas sin pensar en los demás, mientras que la comunicación pasiva aparece cuando alguien prefiere callar o dejar que otros decidan para evitar problemas.</p>
+                            <li><strong>Ejemplo de comunicación pasiva-agresiva:</strong></li>
+                            <p>Sería cuando una persona está enojada con su compañero de trabajo porque no ayudó en una tarea, pero en vez de decirlo directamente, le responde con sarcasmo.</p>
+                            <li><strong>¿Qué características tiene la comunicación asertiva?</strong></li>
+                            <p>Respuesta: Se caracteriza por expresar lo que se piensa y se siente de manera clara, directa y respetuosa, buscando siempre el equilibrio y una buena convivencia.</p>
+                        </ol>
+
+                        <hr>
+
+                        <h4>2. Análisis de Película: 'El Color del Paraíso'</h4>
+                        <p><strong>Definiciones Clave:</strong></p>
+                        <ul>
+                            <li><strong>Saludo (comunicación no verbal):</strong> Acto no verbal inicial mediante el cual una persona expresa cortesía, reconocimiento o respeto. Se comunica por medio de gestos como el apretón de manos, la sonrisa o la inclinación del cuerpo.</li>
+                            <li><strong>Protocolo (comunicación no verbal):</strong> Conjunto de normas sociales y de comportamiento que regulan cómo deben realizarse ciertos actos. Establece la forma adecuada de gestos, posturas, distancias y conductas en situaciones formales.</li>
+                            <li><strong>Vestimenta (comunicación no verbal):</strong> Forma parte del lenguaje no verbal porque transmite identidad, estatus, rol, intención y actitud. La ropa funciona como un mensaje visual que influye en cómo los demás perciben a una persona.</li>
+                        </ul>
+                        
+                        <p><strong>Análisis de Escenas:</strong></p>
+                        <p><em>Escena 1: Clase de braille en el instituto</em><br>
+                        <strong>Análisis:</strong> Los niños usan uniforme sencillo que muestra orden y disciplina. El profesor viste formal, reflejando autoridad. El profesor usa gestos para motivarlos. Mohammad sigue normas del aula como la postura recta y la atención.</p>
+                        
+                        <p><em>Escena 2: El reencuentro de Mohammad con su padre</em><br>
+                        <strong>Análisis:</strong> El padre no responde al abrazo de su hijo, lo cual es un saludo no verbal negativo que comunica rechazo. Su cuerpo está rígido, mostrando incomodidad y vergüenza. Evita mirar a Mohammad, expresando desaprobación sin palabras.</p>
+                    </div>
+                `,
+                emanuel: `
+                    <div class="content-box">
+                        <h3>Evidencias del Trimestre - Emanuel</h3>
+
+                        <h4>1. La Función Fática: El puente invisible de la comunicación</h4>
+                        <p><strong>¿Qué es la función fática?</strong></p>
+                        <p>Se centra en verificar que el canal de comunicación funciona, no en transmitir contenido importante. Su propósito es iniciar, mantener, verificar o cerrar el canal de diálogo.</p>
+                        <p><strong>Características principales:</strong></p>
+                        <ul>
+                            <li>Enfoque en el canal, no en el mensaje.</li>
+                            <li>Usa frases como "¿Aló?", "¿Me escuchas?", "Ajá, claro", "¡Adiós!".</li>
+                            <li>Evita silencios incómodos y mantiene la fluidez conversacional.</li>
+                        </ul>
+                        <p><strong>Beneficios clave:</strong></p>
+                        <ul>
+                            <li>Fluidez conversacional.</li>
+                            <li>Confirmación mutua de que ambos están conectados.</li>
+                            <li>Esencial en contextos digitales (llamadas, chats).</li>
+                        </ul>
+
+                        <hr>
+
+                        <h4>2. Investigación: Microexpresiones en 'El Color del Paraíso'</h4>
+                        <p>Las microexpresiones son expresiones faciales muy rápidas e involuntarias que revelan sentimientos auténticos. Duran entre 1/25 y 1/5 de segundo.</p>
+                        
+                        <p><strong>Escena 1: Cuando el hombre encargado le pide el celular</strong></p>
+                        <p><em>Descripción:</em> El cuidador le pide el celular al niño. Su boca se tensa, sus cejas bajan y su respiración cambia.</p>
+                        <p><strong>Microexpresión observada: Desconfianza.</strong><br>
+                        <strong>Justificación:</strong> El niño depende de pocos objetos por su discapacidad, y el celular puede ser importante. La petición le genera inseguridad, y esa emoción se filtra en su rostro de forma involuntaria.</p>
+
+                        <p><strong>Escena 2: El niño encuentra un pajarito herido</strong></p>
+                        <p><em>Descripción:</em> El niño extiende sus manos para buscar al pájaro y cuando lo toca, su rostro refleja una reacción instantánea: aprieta los labios, levanta las ceñas y su mandíbula se tensa.</p>
+                        <p><strong>Microexpresión observada: Esfuerzo / Contención.</strong><br>
+                        <strong>Justificación:</strong> Él siente una mezcla de empatía y preocupación, pero intenta manejarla para no dañar al pajarito. La tensión en su cara es típica de una microexpresión de esfuerzo físico y emocional.</p>
+                    </div>
+                `
+            },
+            descripcion: {
+                samuel: `<div class="profile-card"><h3><i class="fas fa-user-circle"></i> Samuel</h3><p><strong>Rol:</strong> Aprendiz SENA | Analista y Desarrollador de Software</p></div><div class="content-box"><h4>Descripción</h4><p>Soy una persona apasionada por la tecnología y la resolución de problemas. Me considero un comunicador proactivo, siempre buscando la manera más clara y eficiente de transmitir ideas técnicas. Durante este trimestre, me he enfocado en entender cómo la comunicación asertiva puede ser la diferencia entre un equipo funcional y uno excepcional. Creo firmemente que un buen software se construye sobre la base de una excelente comunicación.</p></div>`,
+                jeronimo: `<div class="profile-card"><h3><i class="fas fa-user-circle"></i> Jerónimo</h3><p><strong>Rol:</strong> Aprendiz SENA | Analista y Desarrollador de Software</p></div><div class="content-box"><h4>Descripción</h4><p>Me defino como un observador y analista. Me interesa no solo el "qué" se dice, sino el "cómo" y el "porqué". Mi enfoque durante la formación ha sido entender los matices de la comunicación no verbal y cómo impactan en la percepción y la confianza dentro de un equipo de desarrollo. Disfruto del desafío que representa traducir requisitos complejos en un lenguaje claro tanto para personas técnicas como no técnicas.</p></div>`,
+                emanuel: `<div class="profile-card"><h3><i class="fas fa-user-circle"></i> Emanuel</h3><p><strong>Rol:</strong> Aprendiz SENA | Analista y Desarrollador de Software</p></div><div class="content-box"><h4>Descripción</h4><p>Soy un aprendiz enfocado en la estructura y la eficiencia, tanto en el código como en la comunicación. Para mí, una buena comunicación es como un buen algoritmo: clara, concisa y sin ambigüedades. A lo largo de este trimestre, he trabajado en mejorar mis habilidades para dar feedback constructivo y para negociar plazos y recursos de una manera que beneficie tanto al proyecto como al equipo. Creo que la organización y la comunicación van de la mano.</p></div>`
+            },
+            'reflexion-final': {
+                samuel: `<div class="content-box"><h3>Reflexión Final del Trimestre</h3><p>Al finalizar este trimestre, mi mayor aprendizaje es que la habilidad técnica es solo una parte de la ecuación. La competencia comunicativa es lo que verdaderamente potencia a un tecnólogo. He pasado de ver la comunicación como un "blando" a entenderla como una herramienta fundamental y estratégica. Aprendí a ser más consciente de mi lenguaje verbal y no verbal, y a valorar la importancia de escuchar activamente. Siento que estoy mejor preparado no solo para escribir código, sino para ser un profesional integral y un colaborador valioso en cualquier equipo.</p></div>`,
+                jeronimo: `<div class="content-box"><h3>Reflexión Final del Trimestre</h3><p>Este trimestre ha sido transformador. Antes, pensaba que ser un buen desarrollador se trataba de conocer lenguajes y frameworks. Ahora entiendo que se trata de conectar con personas. El estudio de la comunicación me ha dado una nueva lente para analizar interacciones, anticipar conflictos y construir relaciones de confianza. El aprendizaje más significativo ha sido darme cuenta de que la empatía es una habilidad técnica, y que aplicarla en mi día a día me hace mejor profesional y persona.</p></div>`,
+                emanuel: `<div class="content-box"><h3>Reflexión Final del Trimestre</h3><p>Concluir este trimestre me deja una clara idea: el éxito de un proyecto de software depende directamente de la calidad de su comunicación. He aprendido a ser más deliberado en mis palabras, a estructurar mejor mis ideas y a entender el punto de vista de los demás antes de responder. La capacidad de negociar, dar feedback y gestionar expectativas son ahora herramientas que siento que domino mucho mejor. Esta competencia me ha dado una base sólida para enfrentar no solo los desafíos técnicos del desarrollo de software, sino también los desafíos humanos que lo acompañan.</p></div>`
+            }
+        };
+
+        // Esta función ya no es necesaria, pero la dejo por si acaso.
+        const documentPaths = {
+            samuel: { pdf1: '#', pdf2: '#', pdf3: '#' },
+            jeronimo: { pdf1: '#', pdf2: '#' },
+            emanuel: { pdf1: '#', word1: '#' }
+        };
+
+        function showPage(page) {
+            const container = document.getElementById('pageContent');
+            document.querySelectorAll('.sidebar-nav .nav-link').forEach(link => link.classList.remove('active'));
+            document.querySelector(`.sidebar-nav .nav-link[onclick="showPage('${page}')"]`).classList.add('active');
+
+            if (page === 'inicio') {
+                container.innerHTML = `
+                    <div class="content-section">
+                        <h2 class="section-title">Conoce al Equipo</h2>
+                        <div class="hero-cards-container">
+                            <div class="hero-card" onclick="showPageAndSelect('descripcion', 'samuel')">
+                                <div class="icon"><i class="fas fa-user-astronaut"></i></div>
+                                <h3>Samuel</h3>
+                                <p>Comunicador proactivo y apasionado por la tecnología.</p>
+                            </div>
+                            <div class="hero-card" onclick="showPageAndSelect('descripcion', 'jeronimo')">
+                                <div class="icon"><i class="fas fa-user-tie"></i></div>
+                                <h3>Jerónimo</h3>
+                                <p>Observador, analista y traductor de ideas complejas.</p>
+                            </div>
+                            <div class="hero-card" onclick="showPageAndSelect('descripcion', 'emanuel')">
+                                <div class="icon"><i class="fas fa-user-graduate"></i></div>
+                                <h3>Emanuel</h3>
+                                <p>Enfocado en la estructura, la eficiencia y la organización.</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                showContentPage(page);
+            }
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('active');
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function showPageAndSelect(page, author) {
+            showPage(page);
+            setTimeout(() => {
+                const button = document.querySelector(`.author-btn[onclick*="${author}"]`);
+                if (button) {
+                    button.click();
+                }
+            }, 100);
+        }
+
+        function showContentPage(page) {
+            const container = document.getElementById('pageContent');
+            const pageTitle = {
+                'introduccion': 'Introducción a la Comunicación',
+                'tematica': 'Temática Vista en la Formación',
+                'reflexion-tipos': 'Reflexión sobre Tipos de Comunicación',
+                'evidencias': 'Evidencias del Trimestre',
+                'descripcion': 'Descripción de los Integrantes',
+                'reflexion-final': 'Reflexión Final del Trimestre'
+            };
+            const authorButtons = Object.keys(authors).map(authorKey => `
+                <button class="author-btn" onclick="showAuthorContent('${page}', '${authorKey}', event)">
+                    <i class="fas fa-user"></i> ${authors[authorKey]}
+                </button>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="content-section">
+                    <h2 class="section-title">${pageTitle[page]}</h2>
+                    <div class="author-selector text-center">
+                        <h4 class="text-white mb-3">Selecciona un integrante:</h4>
+                        ${authorButtons}
+                    </div>
+                    <div id="authorContent"></div>
+                </div>
+            `;
+        }
+
+        function showAuthorContent(page, author, event) {
+            const contentDiv = document.getElementById('authorContent');
+            const buttons = document.querySelectorAll('.author-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.author-btn').classList.add('active');
+            contentDiv.innerHTML = content[page][author];
+            contentDiv.style.animation = 'fadeIn 0.5s ease';
+        }
+
+        function openDocument(author, type) {
+            const path = documentPaths[author][type];
+            if (!path) {
+                alert("El archivo no existe o la ruta está mal configurada.");
+                return;
+            }
+            console.log(`Intentando abrir: ${path}`);
+            window.open(path, '_blank');
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('inicio');
+        });
+     </script>
+</body>
+</html>
